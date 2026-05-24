@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Filmes IA</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1> Recomendador de Filmes</h1>
+
+        <form method="POST">
+
+            <select name="genero">
+
+                <option value="acao">Ação</option>
+                <option value="terror">Terror</option>
+                <option value="comedia">Comédia</option>
+                <option value="romance">Romance</option>
+
+            </select>
+
+            <button type="submit">
+                Recomendar
+            </button>
+
+        </form>
+
+        {% if filme %}
+
+            <div class="card">
+
+                <h2>{{ filme.titulo }}</h2>
+
+                <img src="{{ filme.poster }}">
+
+                <p>{{ filme.descricao }}</p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

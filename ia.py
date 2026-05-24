@@ -1,0 +1,40 @@
+import os
+from dotenv import load_dotenv
+import requests
+
+load_dotenv()
+
+API_KEY = os.getenv("OPENROUTER_API_KEY")
+def gerar_resumo(descricao):
+
+    url = "https://openrouter.ai/api/v1/chat/completions"
+
+    headers = {
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json"
+    }
+
+    body = {
+        "model": "openai/gpt-3.5-turbo",
+        "messages": [
+            {
+                "role": "user",
+                "content": f"""
+                Crie uma recomendação curta e empolgante
+                para este filme:
+
+                {descricao}
+                """
+            }
+        ]
+    }
+
+    resposta = requests.post(
+        url,
+        headers=headers,
+        json=body
+    )
+
+    dados = resposta.json()
+
+    return dados["choices"][0]["message"]["content"]
