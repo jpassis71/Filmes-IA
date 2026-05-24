@@ -29,7 +29,9 @@ def recomendar_filme(genero):
     filme = random.choice(filmes)
 
     return {
-        "titulo": filme["title"],
-        "descricao": filme["overview"],
-        "poster": f"https://image.tmdb.org/t/p/w500{filme['poster_path']}"
-    }
+    "titulo": filme["title"],
+    "descricao": filme["overview"],
+    "poster": f"https://image.tmdb.org/t/p/w500{filme['poster_path']}",
+    "nota": filme["vote_average"],
+    "lancamento": filme["release_date"]
+}
