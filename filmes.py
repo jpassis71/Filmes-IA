@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 load_dotenv()
 import requests
 import random
-from ia import gerar_resumo
 
 
 API_KEY = os.getenv("TMDB_API_KEY")
@@ -31,6 +30,6 @@ def recomendar_filme(genero):
 
     return {
         "titulo": filme["title"],
-        "descricao": gerar_resumo(filme["overview"]),
+        "descricao": filme["overview"],
         "poster": f"https://image.tmdb.org/t/p/w500{filme['poster_path']}"
     }

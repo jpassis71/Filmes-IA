@@ -2,7 +2,10 @@
 <html lang="pt-br">
 
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Filmes IA</title>
 
@@ -15,7 +18,7 @@
 
     <div class="container">
 
-        <h1> Recomendador de Filmes</h1>
+        <h1>Sistema de Recomendação de Filmes</h1>
 
         <form method="POST">
 
@@ -29,7 +32,7 @@
             </select>
 
             <button type="submit">
-                Recomendar
+                Recomendar Filme
             </button>
 
         </form>
@@ -42,7 +45,19 @@
 
                 <img src="{{ filme.poster }}">
 
-                <p>{{ filme.descricao }}</p>
+                <p>
+                    <strong>Nota:</strong>
+                    {{ filme.nota }}
+                </p>
+
+                <p>
+                    <strong>Lançamento:</strong>
+                    {{ filme.lancamento }}
+                </p>
+
+                <p>
+                    {{ filme.descricao }}
+                </p>
 
             </div>
 
