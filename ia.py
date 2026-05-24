@@ -1,10 +1,11 @@
+import requests
 import os
 from dotenv import load_dotenv
-import requests
 
 load_dotenv()
 
 API_KEY = os.getenv("OPENROUTER_API_KEY")
+
 def gerar_resumo(descricao):
 
     url = "https://openrouter.ai/api/v1/chat/completions"
@@ -29,12 +30,20 @@ def gerar_resumo(descricao):
         ]
     }
 
-    resposta = requests.post(
-        url,
-        headers=headers,
-        json=body
-    )
+    try:
 
-    dados = resposta.json()
+        resposta = requests.post(
+            url,
+            headers=headers,
+            json=body
+        )
 
-    return dados["choices"][0]["message"]["content"]
+        dados = resposta.json()
+
+        print(dados)
+
+        return dados["choices"][0]["message"]["content"]
+
+    except:
+
+        return descricao
